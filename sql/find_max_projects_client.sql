@@ -1,0 +1,12 @@
+SELECT CLIENT.NAME, COUNT(PROJECT.ID) AS project_count
+FROM CLIENT
+         JOIN PROJECT ON CLIENT.ID = PROJECT.CLIENT_ID
+GROUP BY CLIENT.ID, CLIENT.NAME
+HAVING COUNT(PROJECT.ID) = (
+    SELECT MAX(projects_per_client)
+    FROM (
+             SELECT COUNT(PROJECT.ID) AS projects_per_client
+             FROM PROJECT
+             GROUP BY PROJECT.CLIENT_ID
+         )
+    );
